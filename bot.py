@@ -4,10 +4,12 @@ import time
 import os
 
 TOKEN = os.environ.get("BOT_TOKEN")
-CHANNEL = os.environ.get("CHANNEL_ID")  # contoh: @namachannel
+CHANNEL = os.environ.get("CHANNEL_ID")
+
+GAMBAR_URL = "https://amp-coblos-4d.pages.dev/akses-mudah.jpg"
 
 def kirim_broadcast():
-    pesan = """
+    caption = """
 🎁 *Bonus New Member 20%*
 💰 Bonus Deposit Harian 5% (All games)
 💳 Bonus Deposit Khusus E-wallet 2%
@@ -22,43 +24,35 @@ def kirim_broadcast():
     keyboard = {
         "inline_keyboard": [
             [
-                {"text": "📞 WHATSAPP OFFICIAL", "url": "https://wa.me/628xxxxxxx"},
-                {"text": "✈️ TELEGRAM ADMIN", "url": "https://t.me/adminmu"}
+                {"text": "📞 WHATSAPP OFFICIAL", "url": "https://wa.me/6287855814735"},
+                {"text": "💬 LIVECHAT 24/7", "url": "https://direct.lc.chat/17271027/"}
             ],
             [
-                {"text": "💬 LIVECHAT 24/7", "url": "https://linklivechat.com"},
-                {"text": "⚡ RTP POLA GACOR", "url": "https://linkrtp.com"}
+                {"text": "⚡ RTP POLA GACOR", "url": "https://rtp.coblos4d.fyi/rtp/"},
+                {"text": "🔮 PREDIKSI TOGEL", "url": "https://prediksi.coblos4d.fyi/togel/"}
             ],
             [
-                {"text": "🔥 BUKTI JACKPOT", "url": "https://linkbuktijackpot.com"},
-                {"text": "🎱 KALKULATOR POLA", "url": "https://linkkalkulator.com"}
-            ],
-            [
-                {"text": "🎰 MAINKAN SEKARANG 🎰", "url": "https://linkgame.com"}
-            ],
-            [
-                {"text": "📱 DOWNLOAD APK", "url": "https://linkapk.com"}
+                {"text": "📱 LINK ALTERNATIF", "url": "https://coblos4d.situsbet200.org/"}
             ]
         ]
     }
 
     requests.post(
-        f"https://api.telegram.org/bot{TOKEN}/sendMessage",
+        f"https://api.telegram.org/bot{TOKEN}/sendPhoto",
         json={
             "chat_id": CHANNEL,
-            "text": pesan,
+            "photo": GAMBAR_URL,
+            "caption": caption,
             "parse_mode": "Markdown",
             "reply_markup": keyboard
         }
     )
     print("✅ Broadcast terkirim!")
 
-# Jadwal kirim — ubah sesuai kebutuhan
 schedule.every().day.at("09:00").do(kirim_broadcast)
 schedule.every().day.at("13:00").do(kirim_broadcast)
 schedule.every().day.at("20:00").do(kirim_broadcast)
 
-# Kirim sekali saat bot pertama nyala
 kirim_broadcast()
 
 while True:
