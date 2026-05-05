@@ -10,10 +10,10 @@ GAMBAR_URL = "https://amp-coblos-4d.pages.dev/akses-mudah.jpg"
 
 def kirim_broadcast():
     caption = """
-🎁 *Bonus New Member 20%*
+🎁 *Bonus New Member 100% (Slot Pragmatic)*
+💰 Bonus New Member 10% (All Slot)
 💰 Bonus Deposit Harian 5% (All games)
-💳 Bonus Deposit Khusus E-wallet 2%
-🔄 Bonus TurnOver 0.8%
+🔄 Bonus Rollingan Up to 1%
 💸 Bonus Cashback Up to 5%
 👥 Bonus Referral 1%
 
